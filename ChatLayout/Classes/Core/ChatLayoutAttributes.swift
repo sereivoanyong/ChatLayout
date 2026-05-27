@@ -38,14 +38,17 @@ public final class ChatLayoutAttributes: UICollectionViewLayoutAttributes {
     /// `UICollectionView`s frame size. Added for convenience.
     public internal(set) var viewSize: CGSize = .zero
 
-    /// `UICollectionView`s adjusted content insets. Added for convenience.
-    public internal(set) var adjustedContentInsets: UIEdgeInsets = .zero
-
     /// `CollectionViewChatLayout`s visible bounds size excluding `adjustedContentInsets`. Added for convenience.
     public internal(set) var visibleBoundsSize: CGSize = .zero
 
     /// `CollectionViewChatLayout`s visible bounds size excluding `adjustedContentInsets` and `additionalInsets`. Added for convenience.
     public internal(set) var layoutFrame: CGRect = .zero
+
+    /// `UICollectionView`s layout margins. Added for convenience.
+    public internal(set) var layoutMargins: UIEdgeInsets = .zero
+
+    /// `UICollectionView`s adjusted content insets. Added for convenience.
+    public internal(set) var adjustedContentInset: UIEdgeInsets = .zero
 
     #if DEBUG
     var id: UUID?
@@ -58,16 +61,17 @@ public final class ChatLayoutAttributes: UICollectionViewLayoutAttributes {
     /// Returns an exact copy of `ChatLayoutAttributes`.
     public override func copy(with zone: NSZone? = nil) -> Any {
         let copy = super.copy(with: zone) as! ChatLayoutAttributes
-        copy.viewSize = viewSize
         copy.alignment = alignment
-        copy.interItemSpacing = interItemSpacing
-        copy.layoutFrame = layoutFrame
-        copy.additionalInsets = additionalInsets
-        copy.visibleBoundsSize = visibleBoundsSize
-        copy.adjustedContentInsets = adjustedContentInsets
         copy.pinningType = pinningType
         copy.isPinned = isPinned
         copy.pinningProgress = pinningProgress
+        copy.interItemSpacing = interItemSpacing
+        copy.additionalInsets = additionalInsets
+        copy.viewSize = viewSize
+        copy.visibleBoundsSize = visibleBoundsSize
+        copy.layoutFrame = layoutFrame
+        copy.layoutMargins = layoutMargins
+        copy.adjustedContentInset = adjustedContentInset
         #if DEBUG
         copy.id = id
         #endif
@@ -84,10 +88,10 @@ public final class ChatLayoutAttributes: UICollectionViewLayoutAttributes {
          *  but as stated above, that would be unsafe, so it’s good to crash if that happens.) */
         return MainActor.assumeIsolated {
             super.isEqual(chatLayoutAttributes)
+                && alignment == chatLayoutAttributes?.alignment
                 && pinningType == chatLayoutAttributes?.pinningType
                 && isPinned == chatLayoutAttributes?.isPinned
                 && pinningProgress == chatLayoutAttributes?.pinningProgress
-                && alignment == chatLayoutAttributes?.alignment
                 && interItemSpacing == chatLayoutAttributes?.interItemSpacing
         }
     }

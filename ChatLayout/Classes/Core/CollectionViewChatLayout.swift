@@ -162,6 +162,13 @@ open class CollectionViewChatLayout: UICollectionViewLayout {
 
     // MARK: Internal Properties
 
+    var layoutMargins: UIEdgeInsets {
+        guard let collectionView else {
+            return .zero
+        }
+        return collectionView.layoutMargins
+    }
+
     var adjustedContentInset: UIEdgeInsets {
         guard let collectionView else {
             return .zero

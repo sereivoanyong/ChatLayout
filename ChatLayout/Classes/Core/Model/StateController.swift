@@ -24,6 +24,8 @@ protocol ChatLayoutRepresentation: AnyObject, Sendable {
 
     var layoutFrame: CGRect { get }
 
+    var layoutMargins: UIEdgeInsets { get }
+
     var adjustedContentInset: UIEdgeInsets { get }
 
     var keepContentOffsetAtBottomOnBatchUpdates: Bool { get }
@@ -48,18 +50,21 @@ final class StateController<Layout: ChatLayoutRepresentation> {
 
         fileprivate let viewSize: CGSize
 
-        fileprivate let adjustedContentInsets: UIEdgeInsets
-
         fileprivate let visibleBounds: CGRect
 
         fileprivate let layoutFrame: CGRect
 
+        fileprivate let layoutMargins: UIEdgeInsets
+
+        fileprivate let adjustedContentInset: UIEdgeInsets
+
         fileprivate init(_ layoutRepresentation: ChatLayoutRepresentation) {
+            additionalInsets = layoutRepresentation.settings.additionalInsets
             viewSize = layoutRepresentation.viewSize
-            adjustedContentInsets = layoutRepresentation.adjustedContentInset
             visibleBounds = layoutRepresentation.visibleBounds
             layoutFrame = layoutRepresentation.layoutFrame
-            additionalInsets = layoutRepresentation.settings.additionalInsets
+            layoutMargins = layoutRepresentation.layoutMargins
+            adjustedContentInset = layoutRepresentation.adjustedContentInset
         }
     }
 
@@ -468,11 +473,12 @@ final class StateController<Layout: ChatLayoutRepresentation> {
         } else {
             attributes.pinningProgress = 0
         }
+        attributes.additionalInsets = additionalAttributes.additionalInsets
         attributes.viewSize = additionalAttributes.viewSize
-        attributes.adjustedContentInsets = additionalAttributes.adjustedContentInsets
         attributes.visibleBoundsSize = additionalAttributes.visibleBounds.size
         attributes.layoutFrame = additionalAttributes.layoutFrame
-        attributes.additionalInsets = additionalAttributes.additionalInsets
+        attributes.layoutMargins = additionalAttributes.layoutMargins
+        attributes.adjustedContentInset = additionalAttributes.adjustedContentInset
         return attributes
     }
 
